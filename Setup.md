@@ -11,17 +11,17 @@ This guide explains how to set up and configure the tiling-based neural network 
 1. Clone the repository and install the required dependencies.
    
    ```bash
-   git clone https://github.com/spbui00/tiling-depthaiv3.git
-   cd tiling-depthaiv3
+   git clone git@github.com:luxonis/nn-tiling.git
+   cd nn-tiling
    pip install -r requirements.txt
    ```
-2. **Downloading Files**: A script in `util/download.py` is provided to help you download and extract necessary files, such as the pre-trained YOLOv5 model. You can run this script to download and prepare your models.
+2. **Downloading Files**: A script in `util/download.py` is provided to help you download the pre-trained YOLOv5 model. Skip this if you have your own blob.
     ```bash
     python util/download.py
     ```
     
 # Configure the pipeline
-Once the models are downloaded and extracted, you can configure and run the pipeline by adjusting the following parameters in your `main.py` script. Here are some key parameters to consider:
+Once the models are downloaded, you can configure and run the pipeline by adjusting the following parameters in your `main.py` script. Here are some key parameters to consider:
 
 - neural network model (path to YOLOv5 model blob you just downloaded from Drive), e.g.:
     ```python
