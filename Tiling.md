@@ -12,13 +12,14 @@ We are given the total image dimensions $w \times h$ (width and height) and need
 ![Tiles illustration](images/finding_x.png)
 
 We can express this using the following two equations:
-$$
-n \cdot ((1 - \text{{overlap}}) \cdot y) + \text{{overlap}} \cdot y = w
-$$
 
-$$
+```math
+n \cdot ((1 - \text{{overlap}}) \cdot y) + \text{{overlap}} \cdot y = w
+```
+
+```math
 m \cdot ((1 - \text{{overlap}}) \cdot x) + \text{{overlap}} \cdot x = h
-$$
+```
 
 
 Where:
@@ -32,7 +33,7 @@ Where:
 
 We can rewrite the system of equations as:
 
-$$
+```math
 \begin{bmatrix}
 n \cdot (1 - \text{{overlap}}) + \text{{overlap}} & 0 \\
 0 & m \cdot (1 - \text{{overlap}}) + \text{{overlap}}
@@ -46,7 +47,7 @@ x
 w \\
 h
 \end{bmatrix}
-$$
+```
 
 Let:
 
@@ -109,9 +110,9 @@ If the `global_detection` flag is set, the entire image is added as a single til
 
 For each tile, the width and height are scaled to fit the neural network's input size. The scaling factor is computed as:
 
-$$
+```math
 \text{{scale}} = \min \left( \frac{{\text{{nn\_shape}}}}{{\text{{tile\_width}}}}, \frac{{\text{{nn\_shape}}}}{{\text{{tile\_height}}}} \right)
-$$
+```
 
 The scaled width and height are then used to resize the tile to fit the neural network's expected input dimensions. This is computed at this step and stored to save computation.
 
