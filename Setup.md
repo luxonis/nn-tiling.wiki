@@ -20,7 +20,7 @@ This guide explains how to set up and configure the tiling-based neural network 
     python util/download.py
     ```
     
-## Configure the pipeline
+# Configure the pipeline
 Once the models are downloaded and extracted, you can configure and run the pipeline by adjusting the following parameters in your `main.py` script. Here are some key parameters to consider:
 
 - neural network model (path to YOLOv5 model blob you just downloaded from Drive), e.g.:
