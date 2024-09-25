@@ -1,20 +1,18 @@
-# Patcher Node
-
 The `Patcher` node is responsible for collecting and merging the results from the tiled frames processed by the neural network.
 
-## Key Responsibilities
+# Key Responsibilities
 - bounding box extraction (decoding of neural network output)
 - scales and map the output bounding boxes to global image coordinates based on `tile_index`
 - performs Non-Maximum Suppression (NMS) (read more in [paper](https://ieeexplore.ieee.org/abstract/document/1699659?casa_token=c7zdrjSF5NoAAAAA:3-5mPRetK1awK6Bt5sAmbwxka2vpJrdoNhbRsg_l-HtEn-C1Vt2ncoe184KrVcbl4QytQtM) or this [Medium post](https://medium.com/analytics-vidhya/non-max-suppression-nms-6623e6572536)) to eliminate duplicate detections and outputs the final set of bounding boxes
 
-## _extract_bboxes(nn_output)
+# _extract_bboxes(nn_output)
 
 This method extracts bounding boxes and other necessary data from the neural network output. Bounding boxes are extracted as follows:
 
 - **Confidence Filtering**: Bounding boxes with confidence scores below `self.conf_thresh` are removed.
 - **Box Format**: The bboxes are converted from center-based format $(x, y, w, h)$ to corner-based format $(x_1, y_1, x_2, y_2)$ using utility method `xywh2xyxy(x)`.
 
-## _map_bboxes_to_tile(bboxes, tile_index)
+# _map_bboxes_to_tile(bboxes, tile_index)
 
 This method adjusts the bounding boxes from the tile's local coordinates to the global image coordinates.
 
@@ -41,7 +39,7 @@ $$
 
 Where $x_1, y_1, x_2, y_2$ are the bounding box coordinates in the tile, and $x_1', y_1', x_2', y_2'$ are the adjusted global coordinates.
 
-## Syncing
+# Syncing
 This node also performs a syncing mechanism. Because frames are sent sequentially (not in parallel), we can deduce some heuristics for the waiting of the tiles.
 
 - Tiles are sent sequentially to the network and they are outputed by the network in a sequential fashion. 
@@ -51,7 +49,7 @@ Hence, we only send the bounding boxes once we either:
 1. get all the expected tiles 
 2. the timestamp of the newly received tile differs from the ones in buffer 
 
-## _send_output(timestamp, device_timestamp)
+# _send_output(timestamp, device_timestamp)
 
 Once all tiles for a frame are processed, the method sends the final set of bounding boxes after performing Non-Maximum Suppression (NMS).
 

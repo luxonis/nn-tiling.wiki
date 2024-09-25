@@ -2,13 +2,13 @@
 
 Welcome to the Tride wiki! This documentation provides in-depth details for developers and contributors who want to understand the internals of the project.
 
-## Table of Contents
+# Table of Contents
 
 - [Tiling Node](Tiling)
 - [Patcher Node](Patcher)
 - [Setup Instructions](Setup)
 
-## High level structure of the pipeline
+# High level structure
 
 ```bash
            ┌───────────────┐

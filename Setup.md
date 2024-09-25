@@ -1,14 +1,12 @@
-# Setup Instructions for Tiling-DepthAI Pipeline
-
 This guide explains how to set up and configure the tiling-based neural network pipeline using DepthAI. The pipeline processes video frames, splits them into tiles, runs inference on each tile using a neural network, and merges the results.
 
-## Prerequisites
+# Prerequisites
 
 - DepthAI Python library (`depthai`)
 - OAK camera
 - Python 3.6+
 
-## Installation
+# Installation
 
 1. Clone the repository and install the required dependencies.
    
