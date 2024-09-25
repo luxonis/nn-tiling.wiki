@@ -21,21 +21,21 @@ This method adjusts the bounding boxes from the tile's local coordinates to the 
 
 The adjusted bounding box coordinates $(x_1, y_1, x_2, y_2)$ are calculated as:
 
-$$
+```math
 x_1' = \frac{(x_1 - \text{{x\_offset}})}{\text{{tile\_scale}}} + \text{{tile\_x}}
-$$
+```
 
-$$
+```math
 y_1' = \frac{(y_1 - \text{{y\_offset}})}{\text{{tile\_scale}}} + \text{{tile\_y}}
-$$
+```
 
-$$
+```math
 x_2' = \frac{(x_2 - \text{{x\_offset}})}{\text{{tile\_scale}}} + \text{{tile\_x}}
-$$
+```
 
-$$
+```math
 y_2' = \frac{(y_2 - \text{{y\_offset}})}{\text{{tile\_scale}}} + \text{{tile\_y}}
-$$
+```
 
 Where $x_1, y_1, x_2, y_2$ are the bounding box coordinates in the tile, and $x_1', y_1', x_2', y_2'$ are the adjusted global coordinates.
 
@@ -54,7 +54,7 @@ Hence, we only send the bounding boxes once we either:
 Once all tiles for a frame are processed, the method sends the final set of bounding boxes after performing Non-Maximum Suppression (NMS).
 
 1. **Merging Bounding Boxes**: The bounding boxes from all tiles are merged into one list.
-2. **Non-Maximum Suppression**: NMS is applied to remove overlapping boxes with high IoU (above $\text{{iou\_thresh}}$), retaining only the box with the highest confidence score.
+2. **Non-Maximum Suppression**: NMS is applied to remove overlapping boxes with high IoU (above $`\text{iou\_thresh}`$), retaining only the box with the highest confidence score.
 
 For more information about NMS, [read here](https://ieeexplore.ieee.org/abstract/document/1699659?casa_token=c7zdrjSF5NoAAAAA:3-5mPRetK1awK6Bt5sAmbwxka2vpJrdoNhbRsg_l-HtEn-C1Vt2ncoe184KrVcbl4QytQtM).
 
